@@ -1,0 +1,31 @@
+---
+title: "Dokumentasi Lettra"
+description: "Cara memasang dan memakai Lettra, aplikasi email desktop open source."
+template: splash
+hero:
+  tagline: "Pasang Lettra, tambah akun, dan kenali semua fiturnya."
+  actions:
+    - text: Instal Lettra
+      link: /id/start/install/
+      icon: right-arrow
+    - text: Tambah akun
+      link: /id/start/add-account/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Mulai" icon="rocket">
+    Pasang Lettra di macOS, Windows, atau Linux, lalu masuk. [Mulai di sini](/id/start/what-is-lettra/).
+  </Card>
+  <Card title="Memakai Lettra" icon="email">
+    Email, kalender, kontak, tugas, catatan, dan enkripsi. [Baca panduannya](/id/guide/read-and-organize/).
+  </Card>
+  <Card title="Server dan akun" icon="setting">
+    Bandingkan jenis akun, atau siapkan server JMAP sendiri. [Untuk admin](/id/server/jmap-server/).
+  </Card>
+  <Card title="Bantuan" icon="information">
+    Masalah login, sinkronisasi, dan notifikasi. [Mengatasi masalah](/id/help/troubleshooting/).
+  </Card>
+</CardGrid>

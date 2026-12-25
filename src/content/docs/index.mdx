@@ -1,0 +1,31 @@
+---
+title: "Lettra Docs"
+description: "How to install and use Lettra, an open source desktop email client."
+template: splash
+hero:
+  tagline: "Install Lettra, add your account and get the most out of it."
+  actions:
+    - text: Install Lettra
+      link: /start/install/
+      icon: right-arrow
+    - text: Add your account
+      link: /start/add-account/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Getting started" icon="rocket">
+    Install Lettra on macOS, Windows or Linux and sign in. [Start here](/start/what-is-lettra/).
+  </Card>
+  <Card title="Using Lettra" icon="email">
+    Email, calendar, contacts, tasks, notes and encryption. [Read the guide](/guide/read-and-organize/).
+  </Card>
+  <Card title="Servers and accounts" icon="setting">
+    Compare account types, or prepare your own JMAP server. [For admins](/server/jmap-server/).
+  </Card>
+  <Card title="Help" icon="information">
+    Sign in, sync and notification problems. [Troubleshooting](/help/troubleshooting/).
+  </Card>
+</CardGrid>

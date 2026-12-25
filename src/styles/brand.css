@@ -1,0 +1,14 @@
+/* Warna merek Lettra (sama dengan landing dan aplikasi). */
+:root {
+  --sl-color-accent-low: #e3e7ff;
+  --sl-color-accent: #4a5ce0;
+  --sl-color-accent-high: #26318f;
+}
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #1d2560;
+  --sl-color-accent: #5b6ef5;
+  --sl-color-accent-high: #c3caff;
+}
+.site-title { font-weight: 700; }
+table { width: 100%; }
+.sl-markdown-content img { border: 1px solid var(--sl-color-gray-5); border-radius: 0.6rem; }
