@@ -23,6 +23,17 @@ Enkripsinya belum ditinjau ahli dari luar. Jangan mengandalkannya untuk hal yang
 Kalau kunci Anda hilang, email yang dienkripsi untuk kunci itu tidak bisa dibuka lagi selamanya. Tidak ada yang bisa memulihkannya.
 :::
 
+## Perlindungan post-quantum
+
+Komputer kuantum yang besar memang belum ada, tetapi orang bisa menyimpan email terenkripsi Anda sekarang lalu mencoba membukanya nanti. Untuk berjaga dari itu, centang **Tambah perlindungan post-quantum** saat membuat kunci OpenPGP. Lettra lalu menambahkan kunci ML-KEM-768 dengan X25519 (RFC 9980) di samping kunci yang biasa.
+
+- Perlindungan ini jalan hanya kalau Anda dan semua penerima punya kunci seperti ini. Jendela tulis memberi tahu saat perlindungannya aktif.
+- Orang yang aplikasinya belum mendukung tetap bisa mengirim ke kunci Anda, dengan enkripsi biasa.
+- Tanda tangannya tetap Ed25519, dan S/MIME belum punya pilihan post-quantum.
+- Thunderbird bisa memakai kunci yang Anda bagikan, tetapi belum bisa mengimpor cadangan kunci pribadinya. GnuPG bisa mengimpor cadangannya, tetapi tidak bisa membuka email dengan perlindungan post-quantum.
+
+Kunci yang sudah Anda punya tidak berubah. Buat kunci baru, bagikan lagi, dan simpan kunci lama supaya email lama tetap bisa dibuka.
+
 ## Bertukar kunci
 
 Untuk mengirim email terenkripsi, Anda butuh kunci publik penerimanya, dan dia butuh kunci publik Anda.

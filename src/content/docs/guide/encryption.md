@@ -23,6 +23,17 @@ The encryption has not been reviewed by an outside expert. Do not rely on it for
 If you lose your key, email encrypted for it can never be opened again. Nobody can recover it for you.
 :::
 
+## Post-quantum protection
+
+Large quantum computers do not exist yet, but someone could store your encrypted email now and try to open it later. When you create an OpenPGP key, tick **Add post-quantum protection** to guard against that. Lettra then adds an ML-KEM-768 with X25519 key (RFC 9980) next to the usual one.
+
+- It works only when you and every recipient have a key like this. The compose window tells you when it applies.
+- Someone whose app does not support it can still send to your key, with the usual encryption.
+- Signatures still use Ed25519, and S/MIME has no post-quantum option.
+- Thunderbird can use the key you share, but cannot import the backup of your private key yet. GnuPG imports the backup, but cannot open email that has post-quantum protection.
+
+A key you already have does not change. Create a new one, share it again, and keep the old one so you can still open older email.
+
 ## Exchange keys
 
 To send someone encrypted email, you need their public key, and they need yours.
