@@ -26,8 +26,8 @@ const URL_ = `http://127.0.0.1:${server.address().port}/`;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const T = {
-  en: { lang: 'English', demo: 'Try with sample data', compose: 'New email', cal: 'Calendar', con: 'Contacts', task: 'Tasks', note: 'Notes', set: 'Settings', enc: 'Encryption', close: 'Close, draft saved', subject: 'Project timeline', body: 'Hi Budi, thanks for the offer. Can we meet on Thursday at 10?' },
-  id: { lang: 'Bahasa Indonesia', demo: 'Lihat dengan data contoh', compose: 'Email baru', cal: 'Kalender', con: 'Kontak', task: 'Tugas', note: 'Catatan', set: 'Pengaturan', enc: 'Enkripsi', close: 'Tutup, draft disimpan', subject: 'Jadwal proyek', body: 'Halo Budi, terima kasih penawarannya. Bisa ketemu Kamis jam 10?' },
+  en: { signOut: 'Sign out', mail: 'Email', compose: 'New email', cal: 'Calendar', con: 'Contacts', task: 'Tasks', note: 'Notes', set: 'Settings', enc: 'Encryption', close: 'Close, draft saved', subject: 'Project timeline', body: 'Hi Budi, thanks for the offer. Can we meet on Thursday at 10?' },
+  id: { signOut: 'Keluar', mail: 'Email', compose: 'Email baru', cal: 'Kalender', con: 'Kontak', task: 'Tugas', note: 'Catatan', set: 'Pengaturan', enc: 'Enkripsi', close: 'Tutup, draft disimpan', subject: 'Jadwal proyek', body: 'Halo Budi, terima kasih penawarannya. Bisa ketemu Kamis jam 10?' },
 };
 
 async function run(browser, lang) {
@@ -37,6 +37,7 @@ async function run(browser, lang) {
   page.on('pageerror', (e) => console.log(`  ! ${lang} ${e.message}`));
   await page.setViewport({ width: 1240, height: 780, deviceScaleFactor: 2 });
   await page.emulateMediaFeatures([{ name: 'prefers-color-scheme', value: 'light' }]);
+  await page.evaluateOnNewDocument((l) => { try { localStorage.setItem('lettra.lang', l); } catch { /* bingkai isi email */ } }, lang);
   await page.goto(URL_, { waitUntil: 'networkidle0' });
   const click = async (text) => {
     const ok = await page.evaluate((text) => {
@@ -56,13 +57,6 @@ async function run(browser, lang) {
     await sharp(await page.screenshot({ type: 'png' })).resize({ width: 1680, withoutEnlargement: true }).webp({ quality: 84 }).toFile(join(dir, `${name}.webp`));
     console.log(`  ✓ ${lang}/${name}`);
   };
-  await sleep(2500);
-  await click(t.lang);
-  // Kartu masuknya kecil, jadi jendelanya dikecilkan supaya tetap terbaca di HP.
-  await page.setViewport({ width: 720, height: 600, deviceScaleFactor: 2 });
-  await shot('login');
-  await page.setViewport({ width: 1240, height: 780, deviceScaleFactor: 2 });
-  await click(t.demo);
   await sleep(1500);
   await shot('inbox');
   await page.evaluate(() => document.querySelector('[data-mail]')?.click());
@@ -81,6 +75,15 @@ async function run(browser, lang) {
   await shot('settings');
   await click(t.enc);
   await shot('encryption');
+  await page.keyboard.press('Escape');
+  await sleep(400);
+  await click(t.mail);
+  // Layar masuk baru muncul setelah semua akun contoh keluar.
+  for (let i = 0; i < 4 && !(await page.$('.login-card')); i++) await click(t.signOut);
+  if (!(await page.$('.login-card'))) throw new Error(`${lang}: layar masuk tidak muncul`);
+  // Kartu masuknya kecil, jadi jendelanya dikecilkan supaya tetap terbaca di HP.
+  await page.setViewport({ width: 720, height: 600, deviceScaleFactor: 2 });
+  await shot('login');
   await ctx.close();
 }
 

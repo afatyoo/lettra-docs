@@ -31,6 +31,6 @@ Gmail bisa dipakai lewat IMAP dengan sandi aplikasi. Outlook.com dan Microsoft 3
 
 ## Coba tanpa akun
 
-Buka Lettra lalu pilih **Lihat dengan data contoh**, atau pakai [demo di browser](https://lettra.afatyo.web.id/app/).
+Buka [demo di browser](https://lettra.afatyo.web.id/app/). Isinya aplikasi asli dengan data contoh.
 
 Sudah siap? [Instal Lettra](/id/start/install/).

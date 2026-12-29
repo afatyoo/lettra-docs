@@ -31,6 +31,6 @@ Gmail works over IMAP with an app password. Outlook.com and Microsoft 365 need a
 
 ## Try it without an account
 
-Open Lettra and choose **Try with sample data**, or use the [demo in your browser](https://lettra.afatyo.web.id/app/).
+Open the [demo in your browser](https://lettra.afatyo.web.id/app/). It runs the real app with sample data.
 
 Ready? [Install Lettra](/start/install/).
