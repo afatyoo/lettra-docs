@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Unduh berkas untuk sistem Anda dari [halaman rilis](https://github.com/afatyoo/Lettra/releases/latest). Unduh Lettra hanya dari sana atau dari lettra.afatyo.web.id.
+Unduh berkas untuk sistem Anda dari [halaman rilis](https://github.com/afatyoo/Lettra/releases/latest). Di Linux, Anda juga bisa [menambahkan repo Lettra](#linux). Ambil Lettra hanya dari sana, dari lettra.afatyo.web.id, atau dari packages.lettra.afatyo.web.id.
 
 | Sistem | Berkas |
 |---|---|
@@ -35,6 +35,44 @@ Di macOS 14 atau yang lebih lama, klik kanan Lettra di Applications, pilih **Ope
 
 Lettra butuh komputer Intel atau AMD 64 bit dan WebKitGTK 4.1, yang sudah ada di Ubuntu 22.04, Debian 12, Fedora 38, dan versi sesudahnya.
 
+### Tambahkan repo
+
+Cukup sekali. Setelah itu versi baru datang bersama pembaruan sistem yang lain.
+
+Debian, Ubuntu, dan Mint:
+
+```bash
+sudo mkdir -p /etc/apt/keyrings
+sudo curl -fsSLo /etc/apt/keyrings/lettra.gpg https://packages.lettra.afatyo.web.id/lettra.gpg
+sudo curl -fsSLo /etc/apt/sources.list.d/lettra.sources https://packages.lettra.afatyo.web.id/lettra.sources
+sudo apt update
+sudo apt install lettra
+```
+
+Fedora:
+
+```bash
+sudo curl -fsSLo /etc/yum.repos.d/lettra.repo https://packages.lettra.afatyo.web.id/lettra.repo
+sudo dnf install lettra
+```
+
+openSUSE:
+
+```bash
+sudo zypper addrepo https://packages.lettra.afatyo.web.id/lettra.repo
+sudo zypper install lettra
+```
+
+RHEL, Rocky Linux, dan AlmaLinux 10 seharusnya bisa memakai perintah Fedora setelah EPEL dinyalakan, tapi ini belum diuji. Versi 9 tidak bisa, karena tidak punya WebKitGTK 4.1.
+
+dnf dan zypper meminta Anda menyetujui kunci tanda tangannya. Pastikan sidik jarinya:
+
+```text
+7C27 6C88 50A5 40D2 DDDE  D36B 3195 681A 7EBE 475F
+```
+
+### Atau pasang dari berkas unduhan
+
 ```bash
 # Debian, Ubuntu, Mint
 sudo apt install ./lettra_*_amd64.deb
@@ -47,6 +85,8 @@ sudo zypper install ./lettra-*.x86_64.rpm
 ```
 
 Untuk `.AppImage`, beri izin jalan dengan `chmod +x`, lalu jalankan. Simpan di folder yang bisa Anda tulis supaya pembaruan bisa menggantinya.
+
+### Setelah terpasang
 
 Password disimpan di GNOME Keyring atau KWallet, jadi salah satunya harus terpasang dan terbuka. Di GNOME, ikon tray butuh ekstensi AppIndicator.
 
