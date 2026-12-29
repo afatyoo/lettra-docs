@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-Open settings with the gear at the bottom left.
+Open settings with the gear at the bottom left. Drag the top of the window to move it, or an edge or corner to resize it. Double-click the top to put it back in the middle.
 
 ![General settings](../../../assets/screens/en/settings.webp)
 

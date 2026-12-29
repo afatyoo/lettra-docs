@@ -5,7 +5,7 @@ sidebar:
   order: 10
 ---
 
-Buka pengaturan lewat ikon roda gigi di kiri bawah.
+Buka pengaturan lewat ikon roda gigi di kiri bawah. Tarik bagian atas jendelanya untuk menggeser, atau tepi dan sudutnya untuk mengubah ukuran. Klik dua kali di bagian atas untuk mengembalikannya ke tengah.
 
 ![Pengaturan umum](../../../../assets/screens/id/settings.webp)
 
