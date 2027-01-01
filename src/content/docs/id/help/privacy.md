@@ -17,10 +17,10 @@ Lettra tidak punya server sendiri, tidak perlu daftar akun, tidak ada iklan, dan
 
 - Kunci pribadi Anda tetap di komputer ini, disegel dengan kunci yang disimpan di tempat penyimpanan password yang sama. Lettra tidak pernah mengunggahnya. Kalau hilang tanpa cadangan, email yang dienkripsi untuk kunci itu tidak bisa dibuka lagi.
 - Email terenkripsi disimpan dalam bentuk terenkripsi dan dibuka di memori setiap kali dibaca. Isi yang sudah dibuka tidak disimpan dan tidak muncul di pencarian.
-- Draft dan email yang menunggu di Kotak Keluar disimpan di komputer ini tanpa enkripsi. Draft yang Anda tandai untuk dienkripsi tidak disalin ke server.
+- Draft dan email yang menunggu di Kotak Keluar disimpan di komputer ini tanpa enkripsi. Mulai versi 0.2.0, yang Anda tandai untuk dienkripsi disegel dengan kunci di penyimpanan kata sandi sistem. Draft yang Anda tandai untuk dienkripsi tidak disalin ke server.
 - Subjek, alamat, dan waktu email terenkripsi tidak dienkripsi. Server email bisa membacanya.
 - Kalau ada penerima yang belum punya kunci, Lettra tidak mengirim emailnya, bukan mengirimnya tanpa enkripsi.
-- Lettra tidak mencari kunci di internet dan tidak bertanya ke penerbit sertifikat apakah suatu sertifikat dicabut, jadi tidak ada yang tahu dari situ kepada siapa Anda menulis.
+- Lettra tidak mencari kunci di internet, kecuali Anda menyalakannya (versi 0.2.0 ke atas, awalnya mati). Lettra tidak bertanya ke penerbit sertifikat apakah suatu sertifikat dicabut.
 
 ## Ke mana Lettra tersambung
 
@@ -31,6 +31,7 @@ Lettra tidak punya server sendiri, tidak perlu daftar akun, tidak ada iklan, dan
 | `autoconfig.thunderbird.net` | Saat menambah akun dan domain Anda tidak mengumumkan pengaturannya | Hanya bagian domain dari alamat email |
 | `github.com` | Saat memeriksa pembaruan | Permintaan unduhan biasa. GitHub melihat alamat IP Anda |
 | Server gambar di dalam email | Hanya setelah Anda mengizinkan gambar untuk email atau pengirim itu | Permintaan gambar biasa. Pengirim bisa tahu Anda membukanya |
+| Domain email penerima | Hanya kalau Anda menyalakan pencarian kunci, saat mengenkripsi email ke orang yang kuncinya belum ada | Alamat yang dicari. Domain itu melihat alamat IP Anda |
 | Alamat berhenti berlangganan sebuah newsletter | Hanya saat Anda menekan berhenti berlangganan | Permintaan yang diminta newsletter itu |
 
 Saat menambah akun Exchange, Lettra juga mencoba masuk ke alamat Exchange yang umum di bawah domain email Anda untuk mencari yang benar.

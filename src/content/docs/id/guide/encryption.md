@@ -41,7 +41,13 @@ Untuk mengirim email terenkripsi, Anda butuh kunci publik penerimanya, dan dia b
 - **Memberi kunci Anda:** klik **Bagikan** di samping kunci Anda, lalu kirim berkasnya.
 - **Mendapat kunci dia:** kalau emailnya menyertakan kunci, klik **Simpan kunci pengirim**. Berkas kunci juga bisa diimpor di **Kunci orang lain**.
 
-Cocokkan sidik jarinya dengan orangnya lewat telepon atau langsung. Lettra tidak mencari kunci di internet.
+Cocokkan sidik jarinya dengan orangnya lewat telepon atau langsung.
+
+### Cari kunci di domain email
+
+Mulai versi 0.2.0, Lettra bisa menanyakan kunci OpenPGP penerima ke domain emailnya (Web Key Directory). Nyalakan **Cari kunci OpenPGP penerima di domain emailnya** di **Pengaturan > Enkripsi**. Awalnya mati, karena domain itu jadi tahu alamat yang Anda cari dan alamat IP Anda.
+
+Saat Anda mengenkripsi email ke orang yang kuncinya belum ada, Lettra menampilkan kunci yang ditemukan beserta sidik jarinya. Kunci itu baru dipakai setelah Anda klik **Simpan dan pakai**.
 
 ## Mengirim
 

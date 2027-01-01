@@ -33,6 +33,7 @@ Snoozed emails wait under **Snoozed** in the sidebar. The time is stored on this
 - Click the plus next to Folder or Label in the sidebar to make a new one.
 - Point at a folder or label and click the three dots to rename or delete it. Labels can have a color.
 - An email sits in one folder but can have several labels.
+- From version 0.2.0, you can drag emails onto your own folders in the sidebar.
 
 Deleting a label does not delete its emails.
 

@@ -41,7 +41,13 @@ To send someone encrypted email, you need their public key, and they need yours.
 - **Give yours:** click **Share** next to your key and send them the file.
 - **Get theirs:** when an email includes the sender's key, click **Save the sender's key**. You can also import a file under **Other people's keys**.
 
-Compare the fingerprint with the other person over the phone or in person. Lettra does not look up keys online.
+Compare the fingerprint with the other person over the phone or in person.
+
+### Look up keys at the email domain
+
+From version 0.2.0, Lettra can ask the recipient's email domain for their OpenPGP key (Web Key Directory). Turn on **Look up recipients' OpenPGP keys at their email domain** in **Settings > Encryption**. It is off by default, because that domain then knows which address you looked for and your IP address.
+
+When you encrypt an email to someone whose key you do not have, Lettra shows the key it found and its fingerprint. It is only used after you click **Save and use**.
 
 ## Send
 

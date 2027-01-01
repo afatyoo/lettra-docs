@@ -33,6 +33,7 @@ Email yang ditunda ada di **Ditunda** di sidebar. Waktunya hanya disimpan di kom
 - Klik tanda tambah di samping Folder atau Label di sidebar untuk membuat yang baru.
 - Arahkan mouse ke folder atau label, lalu klik tiga titik untuk mengubah nama atau menghapusnya. Label bisa diberi warna.
 - Satu email ada di satu folder, tapi bisa punya beberapa label.
+- Mulai versi 0.2.0, email bisa diseret ke folder buatan Anda di sidebar.
 
 Menghapus label tidak menghapus emailnya.
 
